@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+
+# env
+.env
+.env.*
+!.env.example
+
+# SQLite
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Go
+/backend/bin/
+
+# Claude Code (個人設定)
+.claude/settings.local.json
