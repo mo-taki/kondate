@@ -90,7 +90,7 @@
 | ------- | ------------------- | ------------------------------------------------------------------------ |
 | domain  | `internal/domain/`  | 純粋なロジック。DBを知らない。`domain/stock/` は本人が実装               |
 | usecase | `internal/usecase/` | トランザクション境界。`*sql.DB` を受け取り、自分でトランザクションを張る |
-| store   | `internal/store/`   | SQLの実行。関数は `*sql.Tx` を受け取る                                   |
+| store   | `internal/store/`   | SQLの実行。関数は `*sql.DB` と `*sql.Tx` の両方が満たす interface を受け取る（0007） |
 | httpapi | `internal/httpapi/` | リクエストの解釈とレスポンス                                             |
 
 - 書き込みを伴うトランザクションは `BEGIN IMMEDIATE` 相当で開始する（同時に更新されたとき、片方の更新が消えるのを防ぐため）

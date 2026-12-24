@@ -42,3 +42,4 @@ DBは SQLite 以外に替える予定がなく、interface で抽象化しても
 - usecase のテストには、テストごとの一時SQLiteを使う
 - 同時に更新されたときに片方の更新が消えないよう、書き込みを伴うトランザクションは `BEGIN IMMEDIATE` 相当で開始する（modernc での指定方法は実装時に確認する）
 - `domain/stock/` は本人の担当。Claude Code の hook で、Claudeの書き込みを禁止する
+- store の関数が受け取る型は、0007 で変更した（`*sql.DB` と `*sql.Tx` の両方が満たす interface を受け取る）
