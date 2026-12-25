@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/mo-taki/kondate/backend/internal/httpapi"
+	"github.com/mo-taki/kondate/backend/internal/store"
 )
 
 func main() {
@@ -25,6 +26,24 @@ func run() error {
 	if port == "" {
 		port = "8080"
 	}
+	dbPath := os.Getenv("DB_PATH")
+	if dbPath == "" {
+		dbPath = "./kondate.db"
+	}
+
+	db, err := store.Open(dbPath)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if err := db.Close(); err != nil {
+			slog.Error("DBを閉じられない", "err", err)
+		}
+	}()
+	if err := store.Migrate(context.Background(), db); err != nil {
+		return err
+	}
+	slog.Info("DBを準備", "path", dbPath)
 
 	srv := &http.Server{
 		Addr:              ":" + port,
