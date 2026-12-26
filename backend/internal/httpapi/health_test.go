@@ -33,7 +33,7 @@ func TestHealth(t *testing.T) {
 			req := httptest.NewRequest(tt.method, "/api/health", nil)
 			rec := httptest.NewRecorder()
 
-			NewRouter().ServeHTTP(rec, req)
+			NewRouter(Deps{}).ServeHTTP(rec, req)
 
 			if rec.Code != tt.wantStatus {
 				t.Fatalf("status = %d, want %d", rec.Code, tt.wantStatus)

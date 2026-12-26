@@ -12,6 +12,7 @@ import (
 
 	"github.com/mo-taki/kondate/backend/internal/httpapi"
 	"github.com/mo-taki/kondate/backend/internal/store"
+	"github.com/mo-taki/kondate/backend/internal/usecase"
 )
 
 func main() {
@@ -46,8 +47,10 @@ func run() error {
 	slog.Info("DBを準備", "path", dbPath)
 
 	srv := &http.Server{
-		Addr:              ":" + port,
-		Handler:           httpapi.NewRouter(),
+		Addr: ":" + port,
+		Handler: httpapi.NewRouter(httpapi.Deps{
+			Ingredients: usecase.NewIngredients(db, time.Now),
+		}),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
